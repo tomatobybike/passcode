@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/passcode/favicon.png" />
+    <link rel="apple-touch-icon" href="/passcode/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#16B364" />
+    <meta name="description" content="Passcode 密码箱 —— 本地加密的 Chrome 密码与网址管理器，全程离线、不联网、不上传。" />
+    <title>Passcode 密码箱 · 本地加密的 Chrome 密码管理器</title>
+
+    <!-- 首帧兜底：在 React 挂载前先定好明暗主题，避免深色用户看到闪白（键名与 src/colorMode.jsx 保持一致） -->
+    <script>
+      (function () {
+        try {
+          var saved = window.localStorage.getItem('passcode-site-theme');
+          var mode =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = mode;
+          if (mode === 'dark') {
+            document.documentElement.style.backgroundColor = '#111111';
+          }
+        } catch (e) {
+          /* 忽略：由 React 侧兜底 */
+        }
+      })();
+    </script>
+
+    <!-- 社交分享卡片：爬虫不执行 JS，这里写死中文口径（页面内切换语言不影响） -->
+    <link rel="canonical" href="https://studio.hisread.com/passcode/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Passcode 密码箱" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="https://studio.hisread.com/passcode/" />
+    <meta property="og:title" content="Passcode 密码箱 · 本地加密的 Chrome 密码管理器" />
+    <meta property="og:description" content="本地加密保存组织、常用网址、账号与密码，并在登录页一键填充。全程离线、不联网、不上传。" />
+    <meta property="og:image" content="https://studio.hisread.com/passcode/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Passcode 密码箱 · 本地加密的 Chrome 密码管理器" />
+    <meta name="twitter:description" content="本地加密保存组织、常用网址、账号与密码，并在登录页一键填充。全程离线、不联网、不上传。" />
+    <meta name="twitter:image" content="https://studio.hisread.com/passcode/og.jpg" />
+    <script type="module" crossorigin src="/passcode/assets/index-D6o3wi97.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
